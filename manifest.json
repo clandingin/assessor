@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Headway Assessor",
+  "version": "1.0.0",
+  "description": "Copy recent Headway assessment results from a client's Assessments page.",
+  "action": {
+    "default_title": "Copy assessment results",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "scripting", "clipboardWrite"],
+  "host_permissions": ["https://sigmund.headway.co/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://sigmund.headway.co/clients/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

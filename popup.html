@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Headway Assessor</title>
+    <style>
+      :root {
+        --bg: #f8f8f8;
+        --surface: #ffffff;
+        --text: #212326;
+        --muted: #677177;
+        --primary: #13aa65;
+        --primary-dark: #0d925b;
+        --border: #dadce0;
+        --error: #9e2515;
+        --secondary: #46534d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        width: 320px;
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      main {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      button {
+        appearance: none;
+        border: none;
+        border-radius: 6px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px 12px;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      button:hover:not(:disabled) {
+        background: var(--primary-dark);
+      }
+
+      button.secondary {
+        background: var(--secondary);
+      }
+
+      button.secondary:hover:not(:disabled) {
+        background: #36413c;
+      }
+
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      #status {
+        min-height: 1.2em;
+        font-size: 12px;
+        color: var(--muted);
+        white-space: pre-wrap;
+      }
+
+      #status.error {
+        color: var(--error);
+      }
+
+      #status.success {
+        color: var(--primary-dark);
+      }
+
+      label[for="output"] {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      #output {
+        width: 100%;
+        min-height: 160px;
+        resize: vertical;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12px;
+        line-height: 1.4;
+        background: var(--surface);
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Headway Assessor</h1>
+      <p>
+        Switch assessments to table view, then extract recent (≤14 days) result
+        badges. Skips C-SSRS.
+      </p>
+      <div class="actions">
+        <button id="switchBtn" type="button">Switch to table view</button>
+        <button id="extractBtn" type="button">Extract results</button>
+        <button id="copyBtn" type="button" class="secondary" disabled>
+          Copy
+        </button>
+      </div>
+      <div id="status" aria-live="polite"></div>
+      <label for="output">Results</label>
+      <textarea id="output" readonly placeholder="Extracted results will appear here…"></textarea>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
